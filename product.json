@@ -1,0 +1,33 @@
+{
+  "name": "Token Fold",
+  "slug": "token-fold",
+  "job": "Reconcile a farmers’ market token desk with vendor returns and the prior day’s outstanding tokens by denomination.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "At market close you compare desk counts and vendor bags with outstanding tokens. Start with 20 tokens outside the desk, issue 12, accept two customer refunds and receive 18 from vendors. Twelve should remain in circulation.",
+  "tables": {
+    "desk": "Use one row per denomination code. Enter opening for starting desk stock, outstanding for prior circulation, issued for customer issues, refunded for returns from customers and counted for closing desk stock including collected vendor bags. All figures count physical tokens.",
+    "bags": "Use one row per bag and denomination pair with bag code, vendor alias, denomination linked to desk and tokens as a whole count. A bag belongs to one vendor."
+  },
+  "method": "Sum bags by denomination. Expected closing stock equals opening minus issues plus refunds and bag returns. Subtract expected from counted for the desk difference. Subtract refunds and bags from prior circulation plus issues for ending circulation. Flag negative balances and nonzero count differences separately.",
+  "handoff": "Inspect reconciliation by denomination. Use vendorTotals to trace disputed counts and exceptions to prioritize recounts. Correct one bag count and see both balances change before closing the ledger.",
+  "limits": "Counts are independent across token types. Enter only a period with no unrecorded stock additions or withdrawals. A discrepancy alone establishes no reason for the mismatch.",
+  "checks": "The example leaves 12 outstanding. Thirty-one vendor returns with the same issues and refunds gives negative one outstanding and triggers an exception.",
+  "pilot": "Compare a past closing worksheet with the calculated totals and time how long staff need to identify the first discrepancy.",
+  "review": {
+    "change": "Added a denomination check for whether a closing recount alone can reconcile the recorded transactions and outstanding tokens.",
+    "guide": "Use balanceChecks to compare openingPool and recordedClosingTotal. When closingRecountSufficient is false, read reason before checking other records.",
+    "test": "A desk with ten opening tokens, none outstanding and one refund can count eleven and still have negative circulation. A closing recount alone cannot reconcile it.",
+    "limit": "The opening pool is treated as fixed. The check cannot identify an omitted transaction or decide which source record is wrong."
+  },
+  "upgrade": {
+    "table": "recountChecks",
+    "title": "Test possible recounts independently",
+    "guide": "For each denomination compare recorded and checkFor against the source record. The outstanding column shows circulation if that single quantity changes. Never add alternative changes together.",
+    "example": "Checking Green 5 bag B12 for two tokens leaves nine outstanding. Checking a closing count of 38 instead leaves ten outstanding.",
+    "change": "Added separate closing, issue, refund and bag recounts that balance physical stock and keep circulation nonnegative.",
+    "limit": "The checks cannot identify the cause and do not test opening balances or multiple simultaneous errors."
+  },
+  "tip": "Use the recount table to check each bag by denomination. The desk difference repeats on every bag of that denomination, so count it only once."
+}

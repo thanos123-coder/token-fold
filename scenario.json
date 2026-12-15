@@ -1,0 +1,77 @@
+{
+  "title": "A recount finds another green token",
+  "note": "Bag B12 contains two green tokens. Seven green vendor returns bring expected stock to 39, matching the count and leaving nine in circulation.",
+  "input": {
+    "desk": [
+      {
+        "denomination": "Blue 1",
+        "opening": 50,
+        "outstanding": 20,
+        "issued": 12,
+        "refunded": 2,
+        "counted": 58
+      },
+      {
+        "denomination": "Green 5",
+        "opening": 40,
+        "outstanding": 8,
+        "issued": 9,
+        "refunded": 1,
+        "counted": 39
+      }
+    ],
+    "bags": [
+      {
+        "bag": "B10",
+        "vendor": "Clover",
+        "denomination": "Blue 1",
+        "tokens": 11
+      },
+      {
+        "bag": "B10",
+        "vendor": "Clover",
+        "denomination": "Green 5",
+        "tokens": 5
+      },
+      {
+        "bag": "B11",
+        "vendor": "Maple",
+        "denomination": "Blue 1",
+        "tokens": 7
+      },
+      {
+        "bag": "B12",
+        "vendor": "Clover",
+        "denomination": "Green 5",
+        "tokens": 2
+      }
+    ]
+  },
+  "table": "reconciliation",
+  "expected": [
+    {
+      "denomination": "Blue 1",
+      "opening": 50,
+      "outstanding": 20,
+      "issued": 12,
+      "refunded": 2,
+      "counted": 58,
+      "redeemed": 18,
+      "expected": 58,
+      "difference": 0,
+      "circulation": 12
+    },
+    {
+      "denomination": "Green 5",
+      "opening": 40,
+      "outstanding": 8,
+      "issued": 9,
+      "refunded": 1,
+      "counted": 39,
+      "redeemed": 7,
+      "expected": 39,
+      "difference": 0,
+      "circulation": 9
+    }
+  ]
+}
